@@ -21,11 +21,16 @@ func (s *CommitBatchService) Commit(id string, fail bool) error {
 	if b == nil {
 		return errors.New("missing")
 	}
-	b.MarkCommitted()
-	s.db.Commit(b)
+	if !b.CanCommit() {
+		return ErrCommit
+	}
+	// 提交失败时不应将批次的已提交状态落库，否则后续查询会把它当成成功数据，
+	// 清理流程因此误处理。先校验，仅在成功路径上变更并持久化状态。
 	if fail {
 		return ErrCommit
 	}
+	b.MarkCommitted()
+	s.db.Commit(b)
 	return nil
 }
 func (s *CommitBatchService) Read(id string) *model.Batch { return s.db.Get(id) }
