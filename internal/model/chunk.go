@@ -15,16 +15,16 @@ const (
 
 // Chunk 表示下载任务的一个分片。
 type Chunk struct {
-	ID          string    `json:"id"`
-	TaskID      string    `json:"task_id"`
-	Index       int       `json:"index"`
-	Offset      int64     `json:"offset"`
-	Size        int64     `json:"size"`
-	Downloaded  int64     `json:"downloaded"`
-	Status      string    `json:"status"`
-	Checksum    string    `json:"checksum,omitempty"`
-	CreatedAt   time.Time `json:"created_at"`
-	UpdatedAt   time.Time `json:"updated_at"`
+	ID         string    `json:"id"`
+	TaskID     string    `json:"task_id"`
+	Index      int       `json:"index"`
+	Offset     int64     `json:"offset"`
+	Size       int64     `json:"size"`
+	Downloaded int64     `json:"downloaded"`
+	Status     string    `json:"status"`
+	Checksum   string    `json:"checksum,omitempty"`
+	CreatedAt  time.Time `json:"created_at"`
+	UpdatedAt  time.Time `json:"updated_at"`
 }
 
 // Validate 规范化并校验分片字段。
