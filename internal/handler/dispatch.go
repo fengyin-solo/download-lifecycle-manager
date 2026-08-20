@@ -9,10 +9,17 @@ func NewDispatchEndpoint(s *service.DispatchService) *DispatchEndpoint {
 }
 func (h *DispatchEndpoint) CancelThenDeliver(id string, gen int) error {
 	h.svc.Cancel(id)
-	_ = h.svc.Deliver(id, gen)
+	if err := h.svc.Deliver(id, gen); err != nil {
+		return err
+	}
 	return nil
 }
-func (h *DispatchEndpoint) Deliver(id string, gen int) error { _ = h.svc.Deliver(id, gen); return nil }
+func (h *DispatchEndpoint) Deliver(id string, gen int) error {
+	if err := h.svc.Deliver(id, gen); err != nil {
+		return err
+	}
+	return nil
+}
 func (h *DispatchEndpoint) State(id string) (string, int) {
 	d := h.svc.Read(id)
 	return d.State, d.Events

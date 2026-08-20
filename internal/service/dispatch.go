@@ -29,8 +29,13 @@ func (s *DispatchService) Deliver(id string, gen int) error {
 	if d == nil {
 		return errors.New("missing")
 	}
-	d.ApplyDelivery(gen)
-	s.db.Replace(d, d.Generation)
+	current := d.Generation
+	if !d.ApplyDelivery(gen) {
+		return ErrLateDelivery
+	}
+	if !s.db.Replace(d, current) {
+		return ErrLateDelivery
+	}
 	return nil
 }
 func (s *DispatchService) Read(id string) *model.Dispatch { return s.db.Get(id) }

@@ -13,8 +13,20 @@ func (d *Dispatch) Clone() *Dispatch {
 	cp := *d
 	return &cp
 }
-func (d *Dispatch) CanDeliver(gen int) bool { return d != nil && d.Generation <= gen }
-func (d *Dispatch) Cancel()                 { d.State = "canceled"; d.Generation++; d.Events++ }
+func (d *Dispatch) CanDeliver(gen int) bool {
+	if d == nil || d.State != "running" {
+		return false
+	}
+	return d.Generation == gen
+}
+func (d *Dispatch) Cancel() {
+	if d == nil || d.State != "running" {
+		return
+	}
+	d.State = "canceled"
+	d.Generation++
+	d.Events++
+}
 func (d *Dispatch) ApplyDelivery(gen int) bool {
 	if !d.CanDeliver(gen) {
 		return false
