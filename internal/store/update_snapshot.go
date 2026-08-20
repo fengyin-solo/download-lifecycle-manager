@@ -14,13 +14,13 @@ func NewSnapshotStore() *SnapshotStore { return &SnapshotStore{items: map[string
 
 func (s *SnapshotStore) Save(v *model.UpdateSnapshot) {
 	s.mu.Lock(); defer s.mu.Unlock()
-	s.items[v.ID] = v
+	s.items[v.ID] = v.Clone()
 }
 
 func (s *SnapshotStore) Get(id string) (*model.UpdateSnapshot, error) {
 	s.mu.RLock(); defer s.mu.RUnlock()
 	v := s.items[id]
 	if v == nil { return nil, ErrSnapshotMissing }
-	return v, nil
+	return v.Clone(), nil
 }
 

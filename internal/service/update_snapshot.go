@@ -15,7 +15,7 @@ func (s *SnapshotService) Create(id, label string) { s.db.Save(&model.UpdateSnap
 
 func (s *SnapshotService) Rename(id, label string) error {
 	v, err := s.db.Get(id); if err != nil { return err }
-	next := v
+	next := v.Clone()
 	next.Label = label
 	next.Revision++
 	if next.Label == "" { return ErrEmptyLabel }
