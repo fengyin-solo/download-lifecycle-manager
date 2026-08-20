@@ -12,5 +12,16 @@ func (b *Batch) Clone() *Batch {
 	}
 	return &Batch{ID: b.ID, Items: append([]string(nil), b.Items...), Committed: b.Committed}
 }
-func (b *Batch) CanCommit() bool     { return b != nil }
-func (b *Batch) MarkCommitted() bool { b.Committed = true; return true }
+func (b *Batch) CanCommit() bool {
+	if b == nil || b.ID == "" || b.Committed {
+		return false
+	}
+	return len(b.Items) > 0
+}
+func (b *Batch) MarkCommitted() bool {
+	if !b.CanCommit() {
+		return false
+	}
+	b.Committed = true
+	return true
+}
